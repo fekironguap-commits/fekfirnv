@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madden NFL 99</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #startButton {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #game {
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+
+<body>
+  <button id="startButton">PLAY</button>
+  <div id="game" style="display:none"></div>
+
+  <script>
+    function startGame() {
+      document.getElementById("startButton").style.display = "none";
+      document.getElementById("game").style.display = "block";
+
+      EJS_player = "#game";
+      EJS_core = "n64";
+      EJS_color = "#000000";
+      EJS_startOnLoaded = true;
+      EJS_pathtodata = "https://cdn.jsdelivr.net/gh/bubblfan/emu@master/";
+      EJS_gameUrl = "https://cdn.jsdelivr.net/gh/bubbls/UGS-file-encryption@30884886205950003acc451da53cbb940cbda522/Madden%20NFL%2099%20(USA).zip";
+      EJS_defaultOptions = {
+        vsync: "disabled"
+      };
+
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/gh/bubblfan/emu@master/loader.js";
+      document.body.appendChild(script);
+    }
+
+    document.getElementById("startButton")
+      .addEventListener("click", startGame);
+  </script>
+</body>
+</html>
